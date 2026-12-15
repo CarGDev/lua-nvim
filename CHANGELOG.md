@@ -6,6 +6,32 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [2026-12-15] - codetyper.nvim replaces rcodetyper.nvim
+
+### Changed
+- **Codetyper** (`plugins/codetyper.lua`): loads the local `codetyper.nvim`, with Claude through `claude auth login`.
+
+### Fixed
+- **LSP** (`plugins/lsp/lspconfig.lua`): no longer uses `vim.lsp.with`, which Neovim 0.13 removed. Hover and signature help keep their rounded borders.
+- **Treesitter** (`plugins/treesitter.lua`): removed `prolog` and `norg`, which nvim-treesitter does not support.
+
+### Removed
+- **rcodetyper** (`plugins/rcodetyper.lua`).
+
+---
+
+## [2026-10-25] - LTeX+ grammar checking for .tex files
+
+### Added
+- **Mason** (`plugins/lsp/mason.lua`): `ltex_plus` (LTeX+) added to `ensure_installed`; auto-enabled by mason-lspconfig.
+- **LSP** (`plugins/lsp/lspconfig.lua`): `vim.lsp.config("ltex_plus", ...)` for `tex`, `plaintex`, `bib` with `language = "en-US"` and picky rules enabled. Change `language` for other languages.
+
+### Fixed
+- **LSP** (`plugins/lsp/lspconfig.lua`): `ltex_plus` runs with `JAVA_HOME` set to Homebrew `openjdk@21` (ltex-ls-plus 18.x needs Java 21+; default `java` was 17 and crashed with exit code 1).
+- **nvim-lint** (`plugins/linting.lua`): `chktex` exit codes 1/2 (warnings found) no longer reported as a linter failure.
+
+---
+
 ## [2026-10-10] - Prolog support and Fix cppcheck ENOENT on C/H files
 
 ### Added

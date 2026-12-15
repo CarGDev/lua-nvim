@@ -342,12 +342,6 @@ return {
         capabilities = capabilities,
         on_attach = on_attach,
         flags = { debounce_text_changes = 150 },
-        handlers = {
-          ["textDocument/publishDiagnostics"] = vim.lsp.with(
-            vim.lsp.diagnostic.on_publish_diagnostics,
-            { virtual_text = false, signs = true, underline = true, update_in_insert = false }
-          ),
-        },
       }
 
       -- Add settings if present
@@ -391,6 +385,23 @@ return {
       capabilities = capabilities,
     })
 
+    -- LTeX+ grammar/spell checking for LaTeX (installed via mason as ltex-ls-plus).
+    -- Change `language` (e.g. "es", "en-GB", "auto") to match your documents.
+    vim.lsp.config("ltex_plus", {
+      capabilities = capabilities,
+      filetypes = { "tex", "plaintex", "bib" },
+      -- ltex-ls-plus 18.x needs Java 21+; Homebrew's default `java` here is 17.
+      cmd_env = vim.fn.isdirectory("/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home") == 1
+          and { JAVA_HOME = "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home" }
+        or nil,
+      settings = {
+        ltex = {
+          language = "en-US",
+          additionalRules = { enablePickyRules = true },
+        },
+      },
+    })
+
     -- Prolog: lsp_server pack for SWI-Prolog (not on mason). Only enabled when
     -- swipl is installed: `brew install swi-prolog`, then in swipl run
     -- `?- pack_install(lsp_server).`
@@ -402,11 +413,13 @@ return {
       lspconfig.prolog_ls.setup({ capabilities = capabilities })
     end
 
-    -- Global LSP error handling
-    vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, { border = "rounded" })
-
-    vim.lsp.handlers["textDocument/signatureHelp"] =
-      vim.lsp.with(vim.lsp.handlers.signature_help, { border = "rounded" })
+    -- Rounded borders for hover and signature help (vim.lsp.with was removed)
+    for _, name in ipairs({ "hover", "signature_help" }) do
+      local show = vim.lsp.buf[name]
+      vim.lsp.buf[name] = function(opts)
+        return show(vim.tbl_extend("keep", opts or {}, { border = "rounded" }))
+      end
+    end
 
     -- Handle LSP errors gracefully
     vim.lsp.set_log_level("warn") -- Reduce log verbosity

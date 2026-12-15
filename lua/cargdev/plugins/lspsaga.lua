@@ -19,7 +19,7 @@ return {
       title = true,
       expand = "",
       collapse = "",
-      code_action = "💡",
+      code_action = "s",
       actionfix = " ",
       lines = { "┗", "┣", "┃", "━", "┏" },
       kind = nil,

@@ -128,6 +128,8 @@ return {
 
     -- Set full path for chktex (TeX binaries may not be in Neovim's PATH)
     lint.linters.chktex.cmd = "/Library/TeX/texbin/chktex"
+    -- chktex exits non-zero (1/2) when it finds warnings; that is not a failure
+    lint.linters.chktex.ignore_exitcode = true
 
     local lint_augroup = api.nvim_create_augroup("lint", { clear = true })
 

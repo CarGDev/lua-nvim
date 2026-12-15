@@ -326,16 +326,13 @@ Java also keeps `<leader>jo` (jdtls organize imports).
 ### Codetyper (custom multi-provider AI assistant)
 | Key | Mode | Action |
 |-----|------|--------|
-| `<leader>ct` | n | Toggle Coder view |
-| `<leader>cp` | n | Process prompt |
-| `<leader>cs` | n | Show status |
-| `<leader>cf` | n | Switch focus |
-| `<leader>cv` | n | View tree |
-| `<leader>cr` | n | Refresh tree |
-| `<leader>ca` | n | Open Ask panel |
-| `<leader>cx` | n | Clear Ask history |
-| `<leader>cd` | n | Open Diff Review |
-| `<leader>ctt` | n, v | Transform tag(s) at cursor/selection |
+| `<leader>ctc` | n, v | Chat (in visual mode: about the selection) |
+| `<leader>ctt` | n, v | Prompt for the cursor or selection |
+| `<leader>ctp` | n | Process `/@ @/` tags in the buffer |
+| `<leader>ctr` | n | Review waiting changes |
+| `<leader>ctm` | n | Select model |
+| `<leader>cta` | n | Toggle auto-trigger |
+| `<leader>ctq` | n | Toggle queue window |
 
 ### Java (nvim-jdtls — buffer-local, Java files only)
 | Key | Mode | Action |

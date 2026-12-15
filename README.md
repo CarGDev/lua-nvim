@@ -136,10 +136,13 @@ nvim
 
 | Key | Action |
 |-----|--------|
-| `<leader>ct` | Toggle codetyper view |
-| `<leader>ca` | Open codetyper Ask panel |
-| `<leader>co` | Open codetyper view |
-| `<leader>cd` | Open codetyper Diff Review |
+| `<leader>ctc` | Chat (in visual mode: about the selection) |
+| `<leader>ctt` | Prompt for the cursor or selection |
+| `<leader>ctp` | Process `/@ @/` tags in the buffer |
+| `<leader>ctr` | Review waiting changes |
+| `<leader>ctm` | Select model |
+| `<leader>cta` | Toggle auto-trigger |
+| `<leader>ctq` | Toggle queue window |
 
 ### Editing
 

@@ -56,10 +56,8 @@ return {
       "gosum",
       "gowork",
       "rust",
-      "prolog",
       "toml",
       "latex",
-      "norg",
       "typst",
     }
     local mason_bin = vim.fn.stdpath("data") .. "/mason/bin"

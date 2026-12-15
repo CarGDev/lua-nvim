@@ -47,6 +47,7 @@ return {
         "html",
         "jdtls",
         "lua_ls",
+        "ltex_plus", -- LTeX+ grammar/spell checker for LaTeX
         "phpactor",
         "prismals",
         "pyright",
