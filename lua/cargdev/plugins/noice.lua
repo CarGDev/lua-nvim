@@ -47,8 +47,13 @@ return {
           enabled = true,
           view = "mini", -- Show LSP messages in mini popup
         },
+        hover = { enabled = true },
+        signature = { enabled = true },
       },
       views = {
+        hover = {
+          border = { style = "rounded" },
+        },
         mini = {
           position = {
             row = "100%", -- Place it at the bottom of the screen

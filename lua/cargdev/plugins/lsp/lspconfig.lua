@@ -413,13 +413,8 @@ return {
       lspconfig.prolog_ls.setup({ capabilities = capabilities })
     end
 
-    -- Rounded borders for hover and signature help (vim.lsp.with was removed)
-    for _, name in ipairs({ "hover", "signature_help" }) do
-      local show = vim.lsp.buf[name]
-      vim.lsp.buf[name] = function(opts)
-        return show(vim.tbl_extend("keep", opts or {}, { border = "rounded" }))
-      end
-    end
+    -- NOTE: hover/signature borders are configured in noice.lua (views.hover).
+    -- Wrapping vim.lsp.buf.hover here conflicts with Noice, which owns that function.
 
     -- Handle LSP errors gracefully
     vim.lsp.set_log_level("warn") -- Reduce log verbosity
