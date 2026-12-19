@@ -133,9 +133,15 @@ return {
 
     local lint_augroup = api.nvim_create_augroup("lint", { clear = true })
 
-    api.nvim_create_autocmd({ "BufEnter", "BufWritePost", "InsertLeave" }, {
+    -- Lint on save and when leaving insert mode, not on every buffer switch.
+    -- Skip very large buffers: linters run over the whole file each time.
+    local max_lint_lines = 5000
+    api.nvim_create_autocmd({ "BufWritePost", "InsertLeave" }, {
       group = lint_augroup,
-      callback = function()
+      callback = function(args)
+        if api.nvim_buf_line_count(args.buf) > max_lint_lines then
+          return
+        end
         lint.try_lint()
       end,
     })

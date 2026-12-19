@@ -72,6 +72,10 @@ return {
       group = vim.api.nvim_create_augroup("cargdev_ts_highlight", { clear = true }),
       pattern = { "go", "gomod", "gosum", "gowork", "rust", "python", "c", "cpp", "toml", "prolog" },
       callback = function(args)
+        -- Skip parsing very large buffers; the whole file is parsed on start.
+        if vim.api.nvim_buf_line_count(args.buf) > 20000 then
+          return
+        end
         pcall(vim.treesitter.start, args.buf)
       end,
     })

@@ -40,7 +40,7 @@ return {
         max_prefix_length = 30,
         truncate_names = true,
         tab_size = 21,
-        diagnostics = "nvim_lsp",
+        diagnostics = false, -- per-buffer LSP counts recomputed on every diagnostic update; costly with many buffers
         diagnostics_update_in_insert = false,
         diagnostics_indicator = function(count, level, _, _)
           local icon = level:match("error") and " " or " "
@@ -57,7 +57,7 @@ return {
         enforce_regular_tabs = false,
         always_show_bufferline = true,
         hover = {
-          enabled = true,
+          enabled = false,
           delay = 200,
           reveal = { "close" },
         },

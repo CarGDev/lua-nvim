@@ -13,7 +13,10 @@ return {
   config = function()
     local dashboard_config = require("cargdev.core.dashboard_config")
     require("snacks").setup({
-      bigfile = { enabled = true },
+      bigfile = {
+        enabled = true,
+        size = 512 * 1024, -- default is 1.5MB; flag files earlier so treesitter/syntax/LSP are skipped
+      },
       bufdelete = { enabled = true },
       dashboard = {
         enabled = true,
