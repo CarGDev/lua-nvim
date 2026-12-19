@@ -377,13 +377,19 @@ return {
     end
 
     -- Set up additional LSP servers that might not be in mason-lspconfig
-    lspconfig.css_variables.setup({
-      capabilities = capabilities,
-    })
+    -- Only enabled when installed: they are not in mason's ensure_installed,
+    -- and setup() with a missing binary errors on every buffer open.
+    if vim.fn.executable("css-variables-language-server") == 1 then
+      lspconfig.css_variables.setup({
+        capabilities = capabilities,
+      })
+    end
 
-    lspconfig.cssmodules_ls.setup({
-      capabilities = capabilities,
-    })
+    if vim.fn.executable("cssmodules-language-server") == 1 then
+      lspconfig.cssmodules_ls.setup({
+        capabilities = capabilities,
+      })
+    end
 
     -- LTeX+ grammar/spell checking for LaTeX (installed via mason as ltex-ls-plus).
     -- Change `language` (e.g. "es", "en-GB", "auto") to match your documents.
